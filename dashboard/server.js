@@ -34,6 +34,7 @@ export function createDashboard() {
         styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
         fontSrc: ["'self'", "https://fonts.gstatic.com"],
         imgSrc: ["'self'", "data:", "https://cdn.discordapp.com"],
+        connectSrc: ["'self'", "https://vitals.vercel-insights.com"],
       },
     },
   }));
