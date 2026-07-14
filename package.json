@@ -19,6 +19,7 @@
   ],
   "license": "MIT",
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "connect-mongo": "^5.1.0",
     "discord.js": "^14.16.3",
     "dotenv": "^16.4.5",
