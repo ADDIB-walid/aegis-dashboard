@@ -1,0 +1,14 @@
+<%- include('partials/header', { pageTitle: 'Login' }) %>
+
+<main class="login-page">
+  <div class="login-card">
+    <div class="login-icon">🔐</div>
+    <h2>Login Required</h2>
+    <p>Please log in with your Discord account to access the dashboard.</p>
+    <a href="/auth/discord" class="btn btn-primary btn-lg btn-glow" id="login-button">
+      Login with Discord
+    </a>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

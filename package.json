@@ -1,0 +1,39 @@
+{
+  "name": "discord-bot",
+  "version": "1.0.0",
+  "description": "Multi-purpose Discord bot with web dashboard — dual command handler, moderation, economy, leveling",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "deploy-commands": "node bot/deploy-commands.js",
+    "deploy-commands:global": "node bot/deploy-commands.js --global"
+  },
+  "keywords": [
+    "discord",
+    "bot",
+    "dashboard",
+    "moderation",
+    "economy"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "connect-mongo": "^5.1.0",
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.0",
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^8.5.2",
+    "express-session": "^1.18.1",
+    "helmet": "^8.3.0",
+    "mongoose": "^8.8.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

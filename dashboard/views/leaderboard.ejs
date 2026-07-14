@@ -1,0 +1,54 @@
+<%- include('partials/header', { pageTitle: 'Global Leaderboard' }) %>
+
+<main class="dashboard-page">
+  <div class="page-header" style="text-align: center; margin-bottom: 3rem;">
+    <h1 style="font-size: 2.5rem; background: var(--gradient-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Global Leaderboard</h1>
+    <p>The top 100 most active users across all Aegis servers.</p>
+  </div>
+
+  <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;">
+    <table class="infraction-table" style="font-size: 1rem;">
+      <thead>
+        <tr>
+          <th style="padding: 1.25rem; font-size: 0.85rem;">Rank</th>
+          <th style="padding: 1.25rem; font-size: 0.85rem;">User</th>
+          <th style="padding: 1.25rem; font-size: 0.85rem; text-align: center;">Level</th>
+          <th style="padding: 1.25rem; font-size: 0.85rem; text-align: right;">Global Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (users.length === 0) { %>
+          <tr>
+            <td colspan="4" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+              No users found on the global leaderboard yet.
+            </td>
+          </tr>
+        <% } else { %>
+          <% users.forEach((u, index) => { %>
+            <tr style="transition: background var(--transition); cursor: default;">
+              <td style="padding: 1.25rem; font-weight: 800; color: <%= index < 3 ? 'var(--warning)' : 'var(--text-muted)' %>">
+                #<%= index + 1 %>
+              </td>
+              <td style="padding: 1.25rem;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                  <img src="<%= u.avatarUrl %>" alt="avatar" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid <%= index < 3 ? 'var(--warning)' : 'var(--border)' %>;">
+                  <span style="font-weight: 600; color: var(--text-primary);"><%= u.username %></span>
+                </div>
+              </td>
+              <td style="padding: 1.25rem; text-align: center;">
+                <div style="display: inline-block; background: rgba(88, 101, 242, 0.1); color: var(--accent); padding: 0.2rem 0.75rem; border-radius: 999px; font-weight: 700; font-size: 0.85rem;">
+                  Lvl <%= u.globalLevel %>
+                </div>
+              </td>
+              <td style="padding: 1.25rem; text-align: right; font-weight: 800; font-family: monospace; font-size: 1.1rem; color: var(--success);">
+                <%= u.globalScore.toLocaleString() %>
+              </td>
+            </tr>
+          <% }) %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

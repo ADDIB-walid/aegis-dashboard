@@ -1,0 +1,48 @@
+<%- include('partials/header', { pageTitle: 'Dashboard' }) %>
+
+<main class="dashboard-page">
+  <div class="page-header">
+    <h1>Your Servers</h1>
+    <p>Select a server to manage its settings.</p>
+  </div>
+
+  <div class="guild-grid">
+    <% guilds.forEach(guild => { %>
+      <div class="guild-card<%= guild.botPresent ? '' : ' guild-card--inactive' %>">
+        <div class="guild-icon">
+          <% if (guild.iconUrl) { %>
+            <img src="<%= guild.iconUrl %>" alt="<%= guild.name %>">
+          <% } else { %>
+            <div class="guild-icon-placeholder"><%= guild.name.charAt(0) %></div>
+          <% } %>
+        </div>
+        <div class="guild-info">
+          <h3 class="guild-name"><%= guild.name %></h3>
+          <% if (guild.botPresent) { %>
+            <span class="badge badge-success">Bot Active</span>
+          <% } else { %>
+            <span class="badge badge-muted">Bot Not Added</span>
+          <% } %>
+        </div>
+        <div class="guild-actions">
+          <% if (guild.botPresent) { %>
+            <a href="/dashboard/<%= guild.id %>" class="btn btn-primary btn-sm" id="manage-<%= guild.id %>">Manage</a>
+          <% } else { %>
+            <a href="https://discord.com/oauth2/authorize?client_id=<%= clientId %>&permissions=8&scope=bot%20applications.commands&guild_id=<%= guild.id %>"
+               class="btn btn-outline btn-sm" target="_blank" id="invite-<%= guild.id %>">
+              Invite Bot
+            </a>
+          <% } %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+  <% if (guilds.length === 0) { %>
+    <div class="empty-state">
+      <p>You don't have Manage Server permission on any guilds, or no guilds were found.</p>
+    </div>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>

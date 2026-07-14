@@ -1,0 +1,83 @@
+<%- include('partials/header', { pageTitle: 'Home' }) %>
+
+<main class="landing">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">
+        Your Server.<br>
+        <span class="gradient-text">Supercharged.</span>
+      </h1>
+      <p class="hero-subtitle">
+        A powerful multi-purpose Discord bot with moderation, economy, leveling,
+        and a beautiful web dashboard — all in one.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-number"><%= guildCount %></span>
+          <span class="stat-label">Servers</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number"><%= userCount.toLocaleString() %></span>
+          <span class="stat-label">Users</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">12+</span>
+          <span class="stat-label">Commands</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <% if (!user) { %>
+          <a href="/auth/discord" class="btn btn-primary btn-lg btn-glow">Login with Discord</a>
+        <% } else { %>
+          <a href="/dashboard" class="btn btn-primary btn-lg btn-glow">Open Dashboard</a>
+        <% } %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="features-grid">
+      <div class="feature-card floating" style="animation-delay: 0s;">
+        <div class="feature-icon">🛡️</div>
+        <h3>Moderation</h3>
+        <p>Ban, kick, timeout, and purge with full logging and permission checks.</p>
+      </div>
+      <div class="feature-card floating" style="animation-delay: 0.5s;">
+        <div class="feature-icon">💰</div>
+        <h3>Economy</h3>
+        <p>Per-server currency system with daily rewards, wallet, and bank.</p>
+      </div>
+      <div class="feature-card floating" style="animation-delay: 1s;">
+        <div class="feature-icon">📊</div>
+        <h3>Leveling</h3>
+        <p>Global Text & Voice leveling system with universal leaderboards.</p>
+      </div>
+      <div class="feature-card floating" style="animation-delay: 0.2s;">
+        <div class="feature-icon">⚡</div>
+        <h3>Dual Commands</h3>
+        <p>Every command works with both slash commands (/) and prefix (!).</p>
+      </div>
+      <div class="feature-card floating" style="animation-delay: 0.7s;">
+        <div class="feature-icon">🌐</div>
+        <h3>Web Dashboard</h3>
+        <p>Beautiful admin panel to manage settings, view logs, and configure your bot.</p>
+      </div>
+      <div class="feature-card floating" style="animation-delay: 1.2s;">
+        <div class="feature-icon">📝</div>
+        <h3>Anti-Abuse System</h3>
+        <p>Strict security logs that actively prevent and revert rogue moderation attempts.</p>
+      </div>
+    </div>
+  </section>
+
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>

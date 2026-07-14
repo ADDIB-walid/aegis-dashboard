@@ -1,0 +1,217 @@
+<%- include('partials/header', { pageTitle: guild.name }) %>
+
+<main class="guild-page">
+  <!-- Guild Header -->
+  <div class="guild-header">
+    <% if (guild.icon) { %>
+      <img src="<%= guild.icon %>" alt="<%= guild.name %>" class="guild-header-icon">
+    <% } %>
+    <div>
+      <h1><%= guild.name %></h1>
+      <p class="text-muted"><%= guild.memberCount.toLocaleString() %> members</p>
+    </div>
+  </div>
+
+  <div class="settings-layout">
+    <!-- Sidebar Navigation -->
+    <div class="settings-sidebar">
+      <button class="sidebar-tab active" data-target="tab-general">⚙️ General</button>
+      <button class="sidebar-tab" data-target="tab-modules">🔌 Modules</button>
+      <button class="sidebar-tab" data-target="tab-channels">📢 Channels</button>
+      <button class="sidebar-tab" data-target="tab-logs">📋 Audit Logs</button>
+    </div>
+
+    <!-- Settings Content -->
+    <div class="settings-content">
+      <form method="POST" action="/dashboard/<%= guild.id %>" class="settings-form" id="guild-settings-form">
+
+        <!-- General Settings Tab -->
+        <section class="settings-section active" id="tab-general">
+          <h2 class="section-title">General Settings</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="prefix-input">Command Prefix</label>
+              <input
+                type="text"
+                name="prefix"
+                id="prefix-input"
+                value="<%= settings.prefix %>"
+                maxlength="5"
+                class="form-input"
+                placeholder="!"
+              >
+              <span class="form-hint">Max 5 characters. Used for prefix commands like !ban, !help.</span>
+            </div>
+          </div>
+          
+          <div class="form-actions" style="margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary btn-glow">💾 Save Settings</button>
+          </div>
+        </section>
+
+        <!-- Modules Tab -->
+        <section class="settings-section" id="tab-modules">
+          <h2 class="section-title">Modules</h2>
+          <div class="toggle-grid">
+            <label class="toggle-card" for="leveling-toggle">
+              <div class="toggle-info">
+                <span class="toggle-label">📊 Leveling System</span>
+                <span class="toggle-desc">XP gain from chatting, level-up notifications</span>
+              </div>
+              <input type="checkbox" name="levelingEnabled" id="leveling-toggle" <%= settings.settings.levelingEnabled ? 'checked' : '' %>>
+              <span class="toggle-switch"></span>
+            </label>
+
+            <label class="toggle-card" for="levelup-msg-toggle">
+              <div class="toggle-info">
+                <span class="toggle-label">🎉 Level-Up Messages</span>
+                <span class="toggle-desc">Announce in chat when a user levels up</span>
+              </div>
+              <input type="checkbox" name="levelUpMessageEnabled" id="levelup-msg-toggle" <%= settings.settings.levelUpMessageEnabled !== false ? 'checked' : '' %>>
+              <span class="toggle-switch"></span>
+            </label>
+
+            <label class="toggle-card" for="economy-toggle">
+              <div class="toggle-info">
+                <span class="toggle-label">💰 Economy System</span>
+                <span class="toggle-desc">Coins, daily rewards, and leaderboards</span>
+              </div>
+              <input type="checkbox" name="economyEnabled" id="economy-toggle" <%= settings.settings.economyEnabled ? 'checked' : '' %>>
+              <span class="toggle-switch"></span>
+            </label>
+
+            <label class="toggle-card" for="automod-toggle">
+              <div class="toggle-info">
+                <span class="toggle-label">🛡️ Auto-Moderation</span>
+                <span class="toggle-desc">Automatic spam and content filtering</span>
+              </div>
+              <input type="checkbox" name="autoModEnabled" id="automod-toggle" <%= settings.settings.autoModEnabled ? 'checked' : '' %>>
+              <span class="toggle-switch"></span>
+            </label>
+          </div>
+
+          <div class="form-actions" style="margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary btn-glow">💾 Save Settings</button>
+          </div>
+        </section>
+
+        <!-- Channels Tab -->
+        <section class="settings-section" id="tab-channels">
+          <h2 class="section-title">Channel Configuration</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="modlog-select">Moderation Log Channel</label>
+              <select name="modLogChannel" id="modlog-select" class="form-select">
+                <option value="">None (disabled)</option>
+                <% channels.forEach(ch => { %>
+                  <option value="<%= ch.id %>" <%= settings.settings.modLogChannel === ch.id ? 'selected' : '' %>>
+                    #<%= ch.name %>
+                  </option>
+                <% }) %>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="stats-channel-select">Server Stats Channel</label>
+              <select name="statsChannel" id="stats-channel-select" class="form-select">
+                <option value="">None (disabled)</option>
+                <% channels.forEach(ch => { %>
+                  <option value="<%= ch.id %>" <%= settings.settings.statsChannel === ch.id ? 'selected' : '' %>>
+                    #<%= ch.name %>
+                  </option>
+                <% }) %>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="stats-interval-select">Stats Update Interval</label>
+              <select name="statsInterval" id="stats-interval-select" class="form-select">
+                <option value="0" <%= settings.settings.statsInterval === 0 ? 'selected' : '' %>>Disabled</option>
+                <option value="1" <%= settings.settings.statsInterval === 1 ? 'selected' : '' %>>Every 1 Hour</option>
+                <option value="6" <%= settings.settings.statsInterval === 6 ? 'selected' : '' %>>Every 6 Hours</option>
+                <option value="12" <%= settings.settings.statsInterval === 12 ? 'selected' : '' %>>Every 12 Hours</option>
+                <option value="24" <%= settings.settings.statsInterval === 24 ? 'selected' : '' %>>Every 24 Hours</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="welcome-channel-select">Welcome Channel</label>
+              <select name="welcomeChannel" id="welcome-channel-select" class="form-select">
+                <option value="">None (disabled)</option>
+                <% channels.forEach(ch => { %>
+                  <option value="<%= ch.id %>" <%= settings.settings.welcomeChannel === ch.id ? 'selected' : '' %>>
+                    #<%= ch.name %>
+                  </option>
+                <% }) %>
+              </select>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="welcome-msg-input">Welcome Message</label>
+              <textarea name="welcomeMessage" id="welcome-msg-input" class="form-textarea" maxlength="1024" rows="3" placeholder="Welcome to the server, {user}! 🎉"><%= settings.settings.welcomeMessage || '' %></textarea>
+              <span class="form-hint">Variables: {user} = mention, {server} = server name, {memberCount} = member count</span>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="levelup-msg-input">Level-Up Message</label>
+              <textarea name="levelUpMessage" id="levelup-msg-input" class="form-textarea" maxlength="1024" rows="2" placeholder="🎉 **{user}** leveled up to **Level {level}**!"><%= settings.settings.levelUpMessage || '🎉 **{user}** leveled up to **Level {level}**!' %></textarea>
+              <span class="form-hint">Variables: {user} = user mention, {level} = new level</span>
+            </div>
+          </div>
+
+          <div class="form-actions" style="margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary btn-glow">💾 Save Settings</button>
+          </div>
+        </section>
+      </form>
+
+      <!-- Moderation Logs Tab -->
+      <section class="settings-section" id="tab-logs">
+        <h2 class="section-title">Recent Infractions</h2>
+        <div id="infractions-container" data-guild-id="<%= guild.id %>">
+          <p class="text-muted">Loading...</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- Floating Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+  // Script for handling tabs
+  document.querySelectorAll('.sidebar-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      // Remove active from all tabs
+      document.querySelectorAll('.sidebar-tab').forEach(t => t.classList.remove('active'));
+      // Remove active from all sections
+      document.querySelectorAll('.settings-section').forEach(s => s.classList.remove('active'));
+      
+      // Add active to clicked tab and corresponding section
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    });
+  });
+
+  // Script for Floating Toast
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('saved') === 'true') {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = '✅ <span>Settings saved successfully!</span>';
+    
+    document.getElementById('toast-container').appendChild(toast);
+    
+    // Clean URL without refreshing page
+    window.history.replaceState({}, document.title, window.location.pathname);
+
+    // Auto-hide toast after 4 seconds
+    setTimeout(() => {
+      toast.classList.add('hiding');
+      setTimeout(() => toast.remove(), 400); // Wait for animation to finish
+    }, 4000);
+  }
+</script>
+
+<%- include('partials/footer') %>

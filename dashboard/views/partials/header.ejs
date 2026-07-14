@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A powerful multi-purpose Discord bot with moderation, economy, leveling, and web dashboard.">
+  <link rel="icon" type="image/png" href="/icon_round.png">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' — ' : '' %>Discord Bot Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">
+        <img src="/icon_round.png" alt="Bot Icon" class="brand-icon" style="width: 32px; height: 32px; border-radius: 50%;">
+        <span class="brand-text">Aegis</span>
+      </a>
+      <div class="nav-links">
+        <a href="/dashboard/leaderboard" class="nav-link<%= path === '/dashboard/leaderboard' ? ' active' : '' %>">Leaderboard</a>
+        <% if (user) { %>
+          <a href="/dashboard" class="nav-link<%= path === '/dashboard' ? ' active' : '' %>">Servers</a>
+          <a href="/dashboard/profile" class="nav-link<%= path === '/dashboard/profile' ? ' active' : '' %>">Profile</a>
+          <div class="nav-user">
+            <img src="<%= user.avatarUrl %>" alt="avatar" class="nav-avatar">
+            <span class="nav-username"><%= user.globalName || user.username %></span>
+            <a href="/auth/logout" class="btn btn-sm btn-outline">Logout</a>
+          </div>
+        <% } else { %>
+          <a href="/auth/discord" class="btn btn-primary btn-glow">
+            <span>Login with Discord</span>
+          </a>
+        <% } %>
+      </div>
+    </div>
+  </nav>
